@@ -3,7 +3,7 @@
 const program = require('commander')
 const { version } = require('../package.json')
 
-const Client = require('..')
+const { SmeeClient } = require('..')
 
 program
   .version(version, '-v, --version')
@@ -27,10 +27,10 @@ async function setup () {
   let source = options.url
 
   if (!source) {
-    source = await Client.createChannel()
+    source = await SmeeClient.createChannel()
   }
 
-  const client = new Client({ source, target })
+  const client = new SmeeClient({ source, target })
   client.start()
 }
 
